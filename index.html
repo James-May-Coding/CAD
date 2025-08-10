@@ -1,110 +1,35 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Maple County CAD — Live</title>
-
-  <!-- Inter font -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
-  <!-- Firebase (compat usage for simpler client-side code) -->
-  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAD System</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <div class="logo">
-      <div class="orb">MC</div>
-      <div>
-        <h1>Maple County CAD</h1>
-        <p>Realtime — Firebase backend. No installs.</p>
-      </div>
-    </div>
-
-    <div class="toolbar" id="toolbar">
-      <div id="authArea" class="auth-area">
-        <button id="btnSignIn" class="btn">Sign in</button>
-        <button id="btnSignOut" class="btn" style="display:none">Sign out</button>
-      </div>
-      <div id="roleBadge" class="role-badge" style="display:none"></div>
-    </div>
+    <h1>🚓 CAD Dispatch</h1>
   </header>
 
-  <main class="layout">
-    <section class="panel main-panel">
-      <div class="calls-top">
-        <div class="searchbox">
-          <input id="search" placeholder="Search calls, location, units, description..." />
-          <select id="filterStatus"><option value="All">All Statuses</option><option>Open</option><option>Active</option><option>On Scene</option><option>Closed</option></select>
-        </div>
-        <div class="quick-stats">
-          <div class="stat" id="statTotal">Calls: 0</div>
-          <div class="stat" id="statOpen">Open: 0</div>
-          <div class="stat" id="statActive">Active: 0</div>
-        </div>
-      </div>
-
-      <div style="display:flex;gap:8px;margin:8px 0 12px;">
-        <button class="btn primary" id="btnNewCall">New Call</button>
-        <button class="btn" id="btnImport">Import JSON</button>
-        <input id="importFile" class="file-input" type="file" accept=".json"/>
-        <button class="btn" id="btnExportJSON">Export JSON</button>
-        <button class="btn" id="btnExportCSV">Export Calls CSV</button>
-        <button class="btn warn" id="btnClear">Clear Local Cache</button>
-      </div>
-
-      <table class="calls" id="callsTable">
-        <thead>
-          <tr><th style="width:70px">#</th><th style="width:170px">Opened</th><th>Location</th><th style="width:140px">Units</th><th style="width:120px">Status</th><th style="width:120px">Actions</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-      <p class="hint">Tip: Double-click a row to edit an entry. Admins can also remove calls.</p>
+  <main>
+    <section class="card">
+      <h2>Create Call</h2>
+      <input type="text" id="callLocation" placeholder="Location" />
+      <input type="text" id="callType" placeholder="Call Type" />
+      <select id="callPriority">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+      <button id="createCallBtn">Create Call</button>
     </section>
 
-    <aside class="panel right-panel">
-      <div class="units-block">
-        <div class="block-head">
-          <h3>Units</h3>
-          <div>
-            <button class="btn" id="btnAddUnit">Add</button>
-            <button class="btn" id="btnCycleSelected">Cycle Status</button>
-          </div>
-        </div>
-        <div class="units-list" id="unitsList"></div>
-      </div>
-
-      <div class="plates-block" style="margin-top:12px">
-        <div class="block-head">
-          <h3>Plates</h3>
-          <div>
-            <button class="btn" id="btnAddPlate">Add/Edit</button>
-            <button class="btn" id="btnRemovePlate">Remove</button>
-          </div>
-        </div>
-        <label class="muted">Lookup plate</label>
-        <input class="text" id="plateInput" placeholder="ABC123" />
-        <div style="margin-top:8px">
-          <button class="btn" id="btnLookup">Lookup</button>
-        </div>
-        <textarea id="plateDisplay" readonly placeholder="Plate details appear here..." class="plate-display"></textarea>
-      </div>
-    </aside>
+    <section class="card">
+      <h2>Active Calls</h2>
+      <ul id="callsList"></ul>
+    </section>
   </main>
 
-  <footer>
-    <div>Realtime via Firebase Firestore. Data stored in your project.</div>
-    <div id="status" class="muted">Not signed in</div>
-  </footer>
-
-  <!-- Modal backdrop -->
-  <div id="modalBackdrop" class="modal-backdrop">
-    <div class="modal" role="dialog" aria-modal="true" id="modalContent"></div>
-  </div>
-
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
